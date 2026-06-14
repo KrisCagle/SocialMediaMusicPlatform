@@ -44,7 +44,7 @@ export default function RoomPage() {
   const chatEndRef = useRef(null);
 
   const { members, queue, chat, bubbles, reactions, playbackState, sendChat, updateQueue, sendMove, sendReaction } =
-    useRoom(socket, roomId, myTracks);
+    useRoom(socket, roomId, myTracks, user?.id);
 
   const myAnimation = useAvatarAnimation(analyserRef, chosenDance);
   const isHost = room?.host_user_id === user?.id;

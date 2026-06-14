@@ -237,7 +237,7 @@ function registerSocketHandlers(io) {
     socket.on(SOCKET_EVENTS.AVATAR_REACTION, ({ roomId, reaction }) => {
       const state = getRoomState(roomId);
       if (!state) return;
-      io.to(roomId).emit(SOCKET_EVENTS.AVATAR_REACTION, {
+      socket.to(roomId).emit(SOCKET_EVENTS.AVATAR_REACTION, {
         userId: socket.user.id,
         reaction,
         timestamp: Date.now(),

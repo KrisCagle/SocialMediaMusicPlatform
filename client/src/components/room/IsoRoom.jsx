@@ -464,24 +464,40 @@ function IsoAvatarItem({ member, isMe, animation, bubble, reactions, now }) {
       transform: `translate(${footX}px, ${footY}px)`,
       transition: 'transform 0.3s ease-out',
     }}>
-      <ellipse cx={0} cy={2} rx={18} ry={6}
-        fill="rgba(0,0,0,0.35)"/>
-      <foreignObject
-        x={-AVATAR_W / 2} y={-AVATAR_H}
-        width={AVATAR_W} height={AVATAR_H}
-        overflow="visible"
-        style={{ overflow: 'visible' }}
-      >
-        <div xmlns="http://www.w3.org/1999/xhtml"
-          style={{ width: AVATAR_W, height: AVATAR_H, overflow: 'visible', position: 'relative' }}>
+      {/* Shadow */}
+      <ellipse cx={0} cy={2} rx={18} ry={6} fill="rgba(0,0,0,0.35)"/>
 
-          {/* Chat bubble */}
-          {showBubble && (
+      {/* Floating reaction emotes — SVG text so they're never clipped by foreignObject bounds */}
+      {liveReactions.map((r) => {
+        const seed = (Math.floor(r.id) % 10000) * 9301 + 49297;
+        const xOff = ((seed % 233280) / 233280 - 0.5) * 44;
+        return (
+          <text key={r.id}
+            x={xOff} y={-AVATAR_H - 6}
+            textAnchor="middle"
+            fontSize="22"
+            style={{
+              animation: 'isoFloatUp 2.2s ease-out forwards',
+              pointerEvents: 'none',
+              userSelect: 'none',
+            }}
+          >
+            {r.emoji}
+          </text>
+        );
+      })}
+
+      {/* Chat bubble — own foreignObject above avatar so it's never clipped */}
+      {showBubble && (
+        <foreignObject x={-90} y={-AVATAR_H - 68} width={180} height={64}>
+          <div xmlns="http://www.w3.org/1999/xhtml" style={{
+            width: '100%',
+            height: '100%',
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'center',
+          }}>
             <div style={{
-              position: 'absolute',
-              bottom: '100%',
-              left: '50%',
-              transform: 'translateX(-50%)',
               background: '#fff',
               color: '#111',
               fontSize: 11,
@@ -492,68 +508,47 @@ function IsoAvatarItem({ member, isMe, animation, bubble, reactions, now }) {
               borderBottomLeftRadius: 3,
               whiteSpace: 'normal',
               wordBreak: 'break-word',
-              width: 'max-content',
-              maxWidth: 180,
+              maxWidth: 170,
               boxShadow: '0 3px 12px rgba(0,0,0,0.5)',
-              zIndex: 99,
               pointerEvents: 'none',
-              marginBottom: 4,
             }}>
               {bubble.text}
             </div>
-          )}
+          </div>
+        </foreignObject>
+      )}
 
-          {/* Stacking floating reactions — each gets a unique key, spread + stagger */}
-          {liveReactions.map((r, i) => {
-            // Pseudo-random horizontal spread seeded by the reaction id
-            const seed = (r.id * 9301 + 49297) % 233280;
-            const xOff = ((seed / 233280) - 0.5) * 60; // ±30px
-            const size = 18 + (i % 3) * 5;             // 18–28px
-            return (
-              <div key={r.id} style={{
-                position: 'absolute',
-                bottom: '115%',
-                left: `calc(50% + ${xOff}px)`,
-                transform: 'translateX(-50%)',
-                fontSize: size,
-                lineHeight: 1,
-                pointerEvents: 'none',
-                animation: 'isoFloatUp 2.2s ease-out forwards',
-                zIndex: 100 + i,
-              }}>
-                {r.emoji}
-              </div>
-            );
-          })}
-
-          {/* Avatar body */}
+      {/* Avatar body */}
+      <foreignObject
+        x={-AVATAR_W / 2} y={-AVATAR_H}
+        width={AVATAR_W} height={AVATAR_H}
+      >
+        <div xmlns="http://www.w3.org/1999/xhtml"
+          style={{ width: AVATAR_W, height: AVATAR_H, position: 'relative' }}>
           <div style={flipStyle}>
             <AvatarRenderer
               config={member.avatar_config || {}}
-              size={AVATAR_W}
+              size={AVATAR_H}
               animation={activeAnimation}
             />
           </div>
-
-          {/* Name tag */}
-          <div style={{
-            position: 'absolute',
-            bottom: -16,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            background: 'rgba(0,0,0,0.65)',
-            color: isMe ? '#C8FF00' : '#eee',
-            fontSize: 9,
-            fontFamily: 'Space Grotesk, sans-serif',
-            padding: '1px 5px',
-            borderRadius: 4,
-            whiteSpace: 'nowrap',
-            pointerEvents: 'none',
-          }}>
-            {isMe ? '▶ ' : ''}{member.username}
-          </div>
         </div>
       </foreignObject>
+
+      {/* Name tag — SVG text sitting just below the feet */}
+      <text
+        x={0} y={13}
+        textAnchor="middle"
+        fontSize="9"
+        fontFamily="Space Grotesk, sans-serif"
+        fill={isMe ? '#C8FF00' : '#eee'}
+        stroke="rgba(0,0,0,0.75)"
+        strokeWidth="2.5"
+        paintOrder="stroke"
+        style={{ pointerEvents: 'none', userSelect: 'none' }}
+      >
+        {isMe ? '▶ ' : ''}{member.username}
+      </text>
     </g>
   );
 }
@@ -657,9 +652,9 @@ export default function IsoRoom({
     <div ref={containerRef} className={styles.container}>
       <style>{`
         @keyframes isoFloatUp {
-          0%   { opacity:1; transform:translateX(-50%) translateY(0)     scale(1); }
-          20%  { opacity:1; transform:translateX(-50%) translateY(-16px) scale(1.2); }
-          100% { opacity:0; transform:translateX(-50%) translateY(-80px) scale(0.9); }
+          0%   { opacity:1; transform: translateY(0px); }
+          15%  { opacity:1; transform: translateY(-10px); }
+          100% { opacity:0; transform: translateY(-65px); }
         }
         @keyframes gentleFloat {
           0%   { transform: translateY(0px); }

@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { SOCKET_EVENTS } from '../../../shared/constants.js';
 import { useAudioSync } from './useAudioSync';
 
-export function useRoom(socket, roomId, initialTracks = []) {
+export function useRoom(socket, roomId, initialTracks = [], currentUserId = null) {
   const [members, setMembers] = useState([]);
   const [queue, setQueue] = useState([]);
   const [chat, setChat] = useState([]);
@@ -128,7 +128,16 @@ export function useRoom(socket, roomId, initialTracks = []) {
 
   const sendReaction = useCallback((reaction) => {
     socket?.emit(SOCKET_EVENTS.AVATAR_REACTION, { roomId, reaction });
-  }, [socket, roomId]);
+    // Optimistic: show locally immediately (server only broadcasts to others)
+    if (currentUserId) {
+      const now = Date.now();
+      const id = now + Math.random();
+      setReactions(prev => {
+        const live = (prev[currentUserId] || []).filter(r => r.expiresAt > now);
+        return { ...prev, [currentUserId]: [...live, { emoji: reaction, id, expiresAt: now + 2200 }] };
+      });
+    }
+  }, [socket, roomId, currentUserId]);
 
   return { members, queue, chat, bubbles, reactions, playbackState, sendChat, updateQueue, sendMove, sendReaction };
 }
