@@ -1,0 +1,8 @@
+node_modules/
+.env
+uploads/tracks/*
+uploads/avatars/*
+!uploads/tracks/.gitkeep
+!uploads/avatars/.gitkeep
+dist/
+*.log

@@ -1,0 +1,49 @@
+.page { padding: 40px 48px; }
+
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+
+.title { font-family: var(--font-display); font-size: 28px; font-weight: 600; }
+
+.createBtn {
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+}
+
+.loading, .empty { color: var(--text-muted); padding: 60px 0; text-align: center; }
+.empty { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.cardHeader { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+
+.liveChip {
+  background: var(--accent-warm);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.listenerCount { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+
+.roomName { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.host { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+.nowPlaying { font-size: 13px; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 768px) { .page { padding: 24px 20px; } }

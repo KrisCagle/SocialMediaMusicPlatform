@@ -1,0 +1,51 @@
+.page { padding: 40px 48px; max-width: 560px; }
+.title { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin-bottom: 32px; }
+
+.form { display: flex; flex-direction: column; gap: 24px; }
+
+.label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+.input {
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: border-color var(--transition);
+}
+.input:focus { border-color: var(--accent); }
+
+.themeGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.themeBtn {
+  background: var(--bg-raised);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.themeBtn:hover { border-color: var(--text-muted); }
+.themeBtn.selected { border-color: var(--accent); }
+
+.themeLabel { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+.themeDesc { font-size: 12px; color: var(--text-muted); }
+
+.checkboxLabel {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; cursor: pointer;
+}
+
+.error { font-size: 13px; color: var(--accent-warm); }
+
+.btn {
+  background: var(--accent); color: #000;
+  font-weight: 600; font-size: 14px;
+  padding: 13px; border-radius: var(--radius-sm);
+  transition: opacity var(--transition);
+}
+.btn:hover { opacity: 0.88; }
+.btn:disabled { opacity: 0.5; cursor: default; }

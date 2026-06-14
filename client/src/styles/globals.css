@@ -1,0 +1,86 @@
+/* ─── Design Tokens ────────────────────────────────────────────────────────── */
+:root {
+  --bg-deep:      #0D0D0F;
+  --bg-surface:   #161618;
+  --bg-raised:    #1E1E22;
+  --accent:       #C8FF00;
+  --accent-warm:  #FF6B35;
+  --text-primary: #F0EDE8;
+  --text-muted:   #6B6B70;
+  --border:       #2A2A2F;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --player-height: 80px;
+  --sidebar-width: 220px;
+  --transition: 150ms ease;
+}
+
+/* ─── Reset ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; color: inherit; font: inherit; }
+input, textarea { font: inherit; color: inherit; background: none; border: none; outline: none; }
+img { display: block; max-width: 100%; }
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ─── Room Themes ───────────────────────────────────────────────────────────── */
+.theme-studio { --room-accent: var(--accent); --room-bg: var(--bg-deep); }
+
+.theme-neon {
+  --room-accent: #BF5FFF;
+  --room-bg: #0A0012;
+  --bg-surface: #12001A;
+  --bg-raised: #1A0025;
+  --border: #2D0040;
+}
+
+.theme-crate {
+  --room-accent: #E8A87C;
+  --room-bg: #0F0B08;
+  --bg-surface: #17120E;
+  --bg-raised: #211A14;
+  --border: #3A2E24;
+}
+
+.theme-cloud {
+  --room-accent: #7EC8E3;
+  --room-bg: #070D14;
+  --bg-surface: #0D1520;
+  --bg-raised: #141E2C;
+  --border: #1E2D42;
+}
+
+/* ─── Utility ───────────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ─── Waveform Animation (signature element) ────────────────────────────────── */
+@keyframes waveform-pulse {
+  0%, 100% { transform: scaleY(0.3); }
+  50%       { transform: scaleY(1); }
+}

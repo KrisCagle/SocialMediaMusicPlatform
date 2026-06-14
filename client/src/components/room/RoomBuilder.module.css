@@ -1,0 +1,128 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  width: 260px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title { font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+
+.saveBtn {
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--transition);
+}
+.saveBtn:hover { opacity: 0.88; }
+.saveBtn:disabled { opacity: 0.5; cursor: default; }
+
+.controls {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.controlsTitle { font-size: 13px; font-weight: 600; color: var(--accent); }
+
+.controlRow { display: flex; align-items: center; gap: 8px; }
+.controlLabel { font-size: 11px; color: var(--text-muted); width: 36px; flex-shrink: 0; }
+
+.slider {
+  flex: 1;
+  height: 3px;
+  appearance: none;
+  background: var(--bg-surface);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.controlValue { font-size: 11px; color: var(--accent); min-width: 18px; text-align: right; }
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.flipBtn, .deleteBtn {
+  flex: 1;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.flipBtn:hover { border-color: var(--accent); color: var(--accent); }
+.deleteBtn:hover { border-color: var(--accent-warm); color: var(--accent-warm); }
+
+.catalogTabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.catTab {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+.catTab:hover { color: var(--text-primary); }
+.activeCat { color: var(--accent); border-color: var(--accent); background: rgba(200,255,0,0.08); }
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.catalogItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+.catalogItem:hover { border-color: var(--accent); }
+
+.itemPreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 60px;
+  overflow: hidden;
+}
+.itemPreview svg { max-height: 60px; max-width: 100%; }
+
+.itemLabel { font-size: 10px; color: var(--text-muted); text-align: center; }

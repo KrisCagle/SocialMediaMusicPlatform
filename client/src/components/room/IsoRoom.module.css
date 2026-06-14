@@ -1,0 +1,10 @@
+.container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0D0A12;
+  display: flex;
+  /* Center horizontally so the room corner stays in view when zoomed */
+  align-items: flex-start;
+  justify-content: center;
+}

@@ -1,0 +1,120 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: 1fr;
+  height: 100dvh;
+  padding-bottom: var(--player-height);
+}
+
+/* ─── Sidebar ───────────────────────────────────────────────────────────────── */
+.sidebar {
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+  height: calc(100dvh - var(--player-height));
+  overflow-y: auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 28px;
+}
+
+.logoMark {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: #000;
+  flex-shrink: 0;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 10px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--transition), background var(--transition);
+}
+
+.navItem:hover { color: var(--text-primary); background: var(--bg-raised); }
+.navItem.active { color: var(--accent); background: rgba(200, 255, 0, 0.08); }
+
+/* ─── Main ──────────────────────────────────────────────────────────────────── */
+.main {
+  overflow-y: auto;
+  height: calc(100dvh - var(--player-height));
+}
+
+/* Pages that need to fill the main area without scrolling (e.g. RoomPage) */
+.main:has(> .fillPage) {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Mobile bottom nav ─────────────────────────────────────────────────────── */
+.bottomNav { display: none; }
+
+@media (max-width: 768px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar { display: none; }
+
+  .bottomNav {
+    display: flex;
+    position: fixed;
+    bottom: var(--player-height);
+    left: 0; right: 0;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    z-index: 90;
+  }
+
+  .bottomNavItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 4px;
+    color: var(--text-muted);
+    font-size: 10px;
+    transition: color var(--transition);
+  }
+
+  .bottomNavItem.active { color: var(--accent); }
+}

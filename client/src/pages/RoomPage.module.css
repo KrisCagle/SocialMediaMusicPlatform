@@ -1,0 +1,361 @@
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.page {
+  display: flex;
+  /* fillPage class is detected by AppShell to switch main to overflow:hidden */
+  height: calc(100dvh - var(--player-height));
+  overflow: hidden;
+  background: var(--bg-deep);
+}
+
+/* ── Main column ─────────────────────────────────────────────── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ── Room header ─────────────────────────────────────────────── */
+.roomHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.roomHeaderLeft { display: flex; align-items: center; gap: 12px; }
+.roomHeaderRight { display: flex; align-items: center; gap: 8px; }
+
+.roomName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.listenerCount {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-raised);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.editBtn {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+.editBtn:hover { color: var(--accent); border-color: var(--accent); }
+.editActive { color: var(--accent); border-color: var(--accent); background: rgba(200,255,0,0.1); }
+
+.iconBtn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color var(--transition);
+}
+.iconBtn:hover { border-color: var(--accent); }
+
+/* ── Canvas wrapper ──────────────────────────────────────────── */
+.canvasWrap {
+  flex: 1;
+  overflow: hidden;
+  min-height: 200px;
+  position: relative;
+}
+
+/* ── Now playing bar ─────────────────────────────────────────── */
+.nowPlaying {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.trackInfo { display: flex; align-items: center; gap: 12px; min-width: 180px; }
+
+.trackArt {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+.trackArtPlaceholder {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+}
+
+.trackTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+.trackArtist { font-size: 11px; color: var(--text-muted); }
+
+/* ── Host controls ───────────────────────────────────────────── */
+.hostControls { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+
+.playBtn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #000;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: opacity var(--transition);
+}
+.playBtn:hover { opacity: 0.85; }
+
+.seekRow { display: flex; align-items: center; gap: 8px; flex: 1; }
+
+.seekBar {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-raised);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+.seekFill {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.time { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+
+/* ── Listening badge (non-host) ──────────────────────────────── */
+.listeningBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.liveDot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── Reaction bar ────────────────────────────────────────────── */
+.reactionBar {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.reactionBtn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.reactionBtn:hover {
+  transform: scale(1.25);
+  border-color: var(--accent);
+  background: rgba(200,255,0,0.08);
+}
+.reactionBtn:active { transform: scale(0.95); }
+
+/* ── Dance picker ────────────────────────────────────────────── */
+.dancePicker {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.danceBtn {
+  padding: 5px 10px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--bg-raised);
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.danceBtn:hover { color: var(--text-primary); border-color: var(--text-muted); }
+.danceActive {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(200,255,0,0.1);
+}
+
+/* ── Side panels (queue / chat) ──────────────────────────────── */
+.panel {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.panelTitle { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.panelClose {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-raised);
+  display: flex; align-items: center; justify-content: center;
+  transition: color var(--transition);
+}
+.panelClose:hover { color: var(--text-primary); }
+
+.panelSubtitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 16px 4px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Queue ───────────────────────────────────────────────────── */
+.queueList { display: flex; flex-direction: column; overflow-y: auto; }
+
+.queueRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+.queueRow:hover { background: var(--bg-raised); }
+.queueActive { background: rgba(200,255,0,0.06); }
+
+.qNum { font-size: 11px; color: var(--text-muted); width: 16px; text-align: right; flex-shrink: 0; }
+.qTitle { font-size: 13px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.removeBtn {
+  font-size: 10px;
+  color: var(--text-muted);
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color var(--transition);
+}
+.removeBtn:hover { color: var(--accent-warm); }
+
+.addBtn {
+  font-size: 16px;
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── Chat ────────────────────────────────────────────────────── */
+.chatMessages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+}
+
+.chatMsg {
+  padding: 4px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.chatUser {
+  font-weight: 600;
+  color: var(--accent);
+  margin-right: 6px;
+}
+.chatText { color: var(--text-primary); }
+
+.chatForm {
+  display: flex;
+  border-top: 1px solid var(--border);
+  padding: 8px 12px;
+  gap: 8px;
+}
+.chatInput {
+  flex: 1;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition);
+}
+.chatInput:focus { border-color: var(--accent); }
+.chatSend {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: opacity var(--transition);
+}
+.chatSend:hover { opacity: 0.85; }
+
+.empty {
+  padding: 16px 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
